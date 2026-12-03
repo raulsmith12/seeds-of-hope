@@ -3,12 +3,12 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { ArrowRight, Heart, Target, User, Users } from "lucide-react";
+import { Heart, Target, Users } from "lucide-react";
 import { getLinkHref } from "@/utils/linkHelper";
 
 const heroImages = [
-  {id: 1, name: '', sub: '', image: '/images/seedsOfHopePlaceholder.jpg'},
-  {id: 2, name: 'Sourced Locally', sub: 'We\'re a local nonprofit that aims to end needless suffering', image: '/images/polina-rytova-1dGMs4hhcVA-unsplash.jpg'},
+  {id: 1, image: '/images/seedsOfHopePlaceholder.jpg'},
+  {id: 2, image: '/images/phoenix-collective.png', alt: 'Phoenix Collective', backgroundColor: '#221f1a'},
   {id: 3, name: 'Event Details', sub: 'Bookmark this site to stay up to date on the latest changes', image: '/images/audience.jpg'}
 ]
 
@@ -96,53 +96,38 @@ export default function Home() {
       <section className="relative h-[450px] md:h-[550px] overflow-hidden">
         {heroImages.map((slide, index)=> (
           <div
-            key={index}
+            key={slide.id}
+            inert={index !== currentSlide}
             className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? 'opacity-100' : 'opacity-0'}`}
+            style={{backgroundColor: slide.backgroundColor ?? '#6f876f'}}
           >
-            <div 
-              // className="absolute inset-0 bg-cover bg-center bg-no-repeat" 
-              // className="absolute inset-0 bg-contain bg-center bg-no-repeat" 
-              className="absolute inset-0"
-              style={{backgroundColor: '#6f876f'}}
-            >
-              <Image 
-                src={slide.image}
-                alt={slide.name}
-                fill
-                className={index === 0 ? "object-contain object-center" : "object-cover object-center"}
-                priority
-              />
-            </div>
-            <div className="absolute inset-0 bg-black opacity-35"></div>
-            <div className="relative h-full flex items-center justify-center text-white">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">
-                  {slide.name}
-                </h1>
-                <p className="text-xl md:text-2xl mb-8 text-gray-100 animate-fade-in">
-                  {slide.sub}
-                </p>
-                {index !== 0 && (
-                  <div className="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in">
-                    <a 
-                      href={getLinkHref('/charities')}
-                      className="bg-yellow-300 text-black px-4 py-2 md:px-8 md:py-3 rounded-lg 
-                      font-semibold hover:bg-yellow-600 transition-colors inline-flex items-center justify-center"
-                    >
-                      Donate Now
-                      <ArrowRight className="ml-2" size={20} />
-                    </a>
-                    <a 
-                      href={getLinkHref('/eventaccess')}
-                      className="bg-white text-green-600 px-4 py-2 md:px-8 md:py-3 rounded-lg 
-                      font-semibold hover:bg-blue-50 transition-colors inline-flex items-center justify-center"
-                    >
-                      Get Involved
-                    </a>
-                  </div>
-                )}
+            <Image
+              src={slide.image}
+              alt={slide.alt ?? ''}
+              fill
+              className={slide.name ? "object-cover object-center" : "object-contain object-center"}
+              priority
+            />
+            {!slide.backgroundColor && <div className="absolute inset-0 bg-black opacity-35"></div>}
+            {slide.name && (
+              <div className="relative h-full flex items-center justify-center text-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                  <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fade-in">
+                    {slide.name}
+                  </h1>
+                  <p className="text-xl md:text-2xl mb-8 text-gray-100 animate-fade-in">
+                    {slide.sub}
+                  </p>
+                  <a
+                    href={getLinkHref('/eventaccess')}
+                    className="bg-white text-green-600 px-4 py-2 md:px-8 md:py-3 rounded-lg
+                    font-semibold hover:bg-blue-50 transition-colors inline-flex items-center justify-center animate-fade-in"
+                  >
+                    Get Involved
+                  </a>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         ))}
 
